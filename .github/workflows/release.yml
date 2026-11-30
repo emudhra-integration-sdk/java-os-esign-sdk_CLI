@@ -24,10 +24,10 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Set up Java 11
+      - name: Set up Java 8
         uses: actions/setup-java@v4
         with:
-          java-version: '11'
+          java-version: '8'
           distribution: 'temurin'
 
       - name: Install Apache Ant
@@ -37,7 +37,7 @@ jobs:
         run: ant jar
 
       - name: Verify JAR
-        run: test -f dist/eSignASPLibrary5_11.jar && du -sh dist/eSignASPLibrary5_11.jar
+        run: test -f dist/eSignASPLibrary5_14.jar && du -sh dist/eSignASPLibrary5_14.jar
 
       - name: Resolve release tag
         id: tag
@@ -72,4 +72,4 @@ jobs:
           gh release create "${{ steps.tag.outputs.name }}" \
             --title "eSign CLI ${{ steps.tag.outputs.name }}" \
             --notes-file release_notes.md \
-            dist/eSignASPLibrary5_11.jar
+            dist/eSignASPLibrary5_14.jar

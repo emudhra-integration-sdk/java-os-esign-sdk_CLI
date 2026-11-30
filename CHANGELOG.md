@@ -5,6 +5,21 @@ Versions follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [v1.2.0] — 2026-12-01
+
+SDK JAR: `eSignASPLibrary5_14.jar` (Implementation-Version 5.14).
+
+### Changed
+- Java 8 compatible: the SDK and its dependencies now build and run on Java 8 or later (was Java 11). The build compiles with `release="8"`, so the JAR is Java 8 bytecode whichever JDK builds it.
+
+### Fixed
+- Multi-page signing (`All`, `Even`, `Odd`, `Specify`, `PageLevel`) now shows the signature on every selected page: one signature field with one box per page, sharing a single signature. The signer-details stamp is drawn on every box.
+- Content search places the box next to the found text (the vertical position was mirrored) and no longer needs `setPageTobeSigned`.
+- QUICK_START: the content-search offset is written `"x|y"`.
+
+### Added
+- `lib/xml-apis-ext-1.3.04.jar`, needed by Batik for SVG signature images (`advanceSignature` with `ImageType.SVG` failed with `NoClassDefFoundError` without it).
+
 ## [v1.1.0] — 2026-11-25
 
 SDK JAR: `eSignASPLibrary5_11.jar` (Implementation-Version 5.11).

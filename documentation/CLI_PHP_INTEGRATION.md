@@ -25,7 +25,7 @@ function esignCli(array $data, string $cliBin = '/opt/esign/esign-cli.sh'): arra
     unlink($reqFile);
 
     if ($output === null || $output === '') {
-        throw new RuntimeException('eSign CLI produced no output. Check that Java 11+ is on PATH.');
+        throw new RuntimeException('eSign CLI produced no output. Check that Java 8+ is on PATH.');
     }
 
     $result = json_decode($output, true);

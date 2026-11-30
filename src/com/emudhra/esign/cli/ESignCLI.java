@@ -1,5 +1,6 @@
 package com.emudhra.esign.cli;
 
+import org.apache.pdfbox.io.IOUtils;
 import com.emudhra.esign.eSign;
 import com.emudhra.esign.eSignInput;
 import com.emudhra.esign.eSignServiceReturn;
@@ -31,7 +32,7 @@ public class ESignCLI {
             if (args.length > 0) {
                 json = new String(Files.readAllBytes(Paths.get(args[0])), StandardCharsets.UTF_8);
             } else {
-                json = new String(System.in.readAllBytes(), StandardCharsets.UTF_8);
+                json = new String(IOUtils.toByteArray(System.in), StandardCharsets.UTF_8);
             }
         } catch (IOException e) {
             System.out.println(JsonUtil.errorJson("Failed to read input: " + e.getMessage()));

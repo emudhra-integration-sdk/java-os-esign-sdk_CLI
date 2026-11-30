@@ -172,7 +172,8 @@ public final class eSignImplimentation {
                         if (!input.getDocHash().isEmpty()) {
                             hexHashDocument = input.getDocHash();
                         } else {
-                            PageTobeSigned Page = input.getPage();
+                            // content search yields per-page coordinates, so it always places like PageLevel
+                            PageTobeSigned Page = input.getContentSearch() != null ? PageTobeSigned.PageLevel : input.getPage();
                             String pagenumber = input.getPageNumbers();
                             byte[] decodePDF = Base64.decode(input.getDocBase64());
 
@@ -902,7 +903,8 @@ public final class eSignImplimentation {
                         if (!input.getDocHash().isEmpty()) {
                             hexHashDocument = input.getDocHash();
                         } else {
-                            PageTobeSigned Page = input.getPage();
+                            // content search yields per-page coordinates, so it always places like PageLevel
+                            PageTobeSigned Page = input.getContentSearch() != null ? PageTobeSigned.PageLevel : input.getPage();
                             String pagenumber = input.getPageNumbers();
                             byte[] decodePDF = Base64.decode(input.getDocBase64());
                             String pdfPwd = input.getPdfPassword();
