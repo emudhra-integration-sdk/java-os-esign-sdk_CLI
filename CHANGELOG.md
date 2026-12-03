@@ -5,6 +5,20 @@ Versions follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [v1.3.0] — 2026-12-03
+
+SDK JAR: `eSignASPLibrary5_15.jar` (Implementation-Version 5.15).
+
+### Fixed
+- Co-signing: an earlier signer no longer shows as "altered or corrupted" in Adobe Acrobat after a later signer signs. Multi-page signing now creates one signature field per box, all sharing the same signature value (was one field with one widget per page), and a later signature no longer re-writes the earlier signers' boxes.
+- The signer-details stamp (`setShowAadhaarOnSignature`, or `getSigedDocument` with an `AadhaarSignatureAppearance`) no longer makes the signature invalid in Adobe Acrobat: adding the stamp no longer re-writes the signed boxes.
+
+### Added
+- `eSign.SignatureFont` (`Arial`, `TimesNewRoman`, `Courier`): `eSignInputBuilder.setSignatureFont` for the signature box text and `AadhaarSignatureAppearance.setFont` for the signer-details stamp. Standard PDF fonts, nothing is embedded.
+
+### Changed
+- The signature box text now defaults to Arial (Helvetica), the font the older SDK used; it was Times Italic.
+
 ## [v1.2.0] — 2026-12-01
 
 SDK JAR: `eSignASPLibrary5_14.jar` (Implementation-Version 5.14).

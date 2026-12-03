@@ -226,8 +226,16 @@ public final class eSignInput {
         return encryptedAadhaarFlowEnabled;
     }
 
+    private eSign.SignatureFont signatureFont = eSign.SignatureFont.Arial;
+
+    public eSign.SignatureFont getSignatureFont() {
+        return signatureFont;
+    }
+
     eSignInput withExtras(eSign.Coordinates textContentPosition,
-            EncryptedAadhaarConfig encryptedAadhaarConfig, boolean encryptedAadhaarFlowEnabled) {
+            EncryptedAadhaarConfig encryptedAadhaarConfig, boolean encryptedAadhaarFlowEnabled,
+            eSign.SignatureFont signatureFont) {
+        this.signatureFont = signatureFont != null ? signatureFont : eSign.SignatureFont.Arial;
         this.textContentPosition = textContentPosition != null ? textContentPosition : eSign.Coordinates.TopLeft;
         this.encryptedAadhaarConfig = encryptedAadhaarConfig;
         this.encryptedAadhaarFlowEnabled = encryptedAadhaarFlowEnabled;
