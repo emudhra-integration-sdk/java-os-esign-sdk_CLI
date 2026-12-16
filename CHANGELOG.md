@@ -5,6 +5,13 @@ Versions follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [v1.4.0] — 2026-12-16
+
+SDK JAR: `eSignASPLibrary5_16.jar` (Implementation-Version 5.16).
+
+### Fixed
+- Signer details (`setShowAadhaarOnSignature`) now show as soon as the document opens. The blank pre-sign signature box was drawn with an opaque white background, and Acrobat, Chrome/Edge and pdf.js draw signature fields above other annotations, so it covered the signer-details stamp: the details appeared only after selecting the stamp in the Comments or Signatures panel, and never in browsers. The blank box is now transparent.
+
 ## [v1.3.0] — 2026-12-03
 
 SDK JAR: `eSignASPLibrary5_15.jar` (Implementation-Version 5.15).
